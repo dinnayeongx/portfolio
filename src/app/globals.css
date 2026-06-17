@@ -1,26 +1,360 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ===== COLORS ===== */
+
+  --color-background: #070b14;
+
+  --color-surface: rgba(15, 23, 42, 0.5);
+  --color-surface-low: rgba(15, 23, 42, 0.32);
+  --color-surface-high: rgba(255, 255, 255, 0.06);
+
+  --color-primary: #ff7ad9;
+  --color-primary-strong: #ff4fc3;
+
+  --color-secondary: #7de7ff;
+  --color-secondary-strong: #00daf3;
+
+  --color-tertiary: #c4b5fd;
+
+  --color-text: #f8fafc;
+  --color-text-muted: #94a3b8;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  /* ===== RADIUS ===== */
+
+  --radius-sm: 14px;
+  --radius-md: 24px;
+  --radius-lg: 36px;
+  --radius-full: 999px;
+
+  /* ===== LAYOUT ===== */
+
+  --spacing-section: 140px;
+  --spacing-container: 1180px;
+
+  /* ===== SHADOW ===== */
+
+  --shadow-glow:
+    0 0 80px rgba(255, 122, 217, 0.18);
+
+  --shadow-glow-blue:
+    0 0 80px rgba(125, 231, 255, 0.16);
+
+  /* ===== TYPOGRAPHY ===== */
+
+  --font-sans: "Inter", sans-serif;
+
+  --text-display: clamp(4rem, 8vw, 7rem);
+  --text-hero: clamp(3rem, 6vw, 5.5rem);
+
+  --text-heading: clamp(2rem, 4vw, 3.5rem);
+  --text-subheading: clamp(1.3rem, 2vw, 2rem);
+
+  --text-body-lg: 18px;
+  --text-body: 16px;
+  --text-caption: 12px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* =========================================================
+   BASE
+========================================================= */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left,
+      rgba(255, 0, 153, 0.18),
+      transparent 28%),
+
+    radial-gradient(circle at bottom right,
+      rgba(0, 200, 255, 0.18),
+      transparent 32%),
+
+    #070b14;
+
+  color: var(--color-text);
+  font-family: var(--font-sans);
+
+  overflow-x: hidden;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.heading-display {
+  font-size: var(--text-display);
+  line-height: 0.9;
+  font-weight: 900;
+  letter-spacing: -0.06em;
+}
+
+.heading-hero {
+  font-size: var(--text-hero);
+  line-height: 0.95;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.heading-section {
+  font-size: var(--text-heading);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.heading-sub {
+  font-size: var(--text-subheading);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.text-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.8;
+  color: var(--color-text-muted);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.text-caption {
+  font-size: var(--text-caption);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 54px;
+  padding-inline: 30px;
+
+  border-radius: 999px;
+
+  background: #FFADE1;
+  box-shadow: 0 0 20px 0 rgba(255, 48, 212, 0.30);
+
+  color: #5F004E;
+
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition: all .35s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 0 30px rgba(255, 122, 217, .4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 54px;
+  padding-inline: 30px;
+
+  border-radius: 999px;
+
+  border: 1px solid rgba(255,255,255,.08);
+
+  background:
+    rgba(255,255,255,.03);
+
+  backdrop-filter: blur(12px);
+
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  transition: all .3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,.07);
+}
+
+/* =========================================================
+   UTILITIES
+========================================================= */
+
+@utility glass {
+  background: rgba(255,255,255,.03);
+
+  backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+@utility glass-strong {
+  background: rgba(255,255,255,.05);
+
+  backdrop-filter: blur(24px);
+
+  border: 1px solid rgba(255,255,255,.12);
+}
+
+@utility glow-pink {
+  box-shadow:
+    0 0 80px rgba(255, 122, 217, 0.18);
+}
+
+@utility glow-blue {
+  box-shadow:
+    0 0 80px rgba(125, 231, 255, 0.16);
+}
+
+@utility neon-text {
+  text-shadow:
+    0 0 24px rgba(255, 122, 217, 0.45);
+}
+
+@utility gradient-text {
+  background:
+    linear-gradient(
+      135deg,
+      #ff7ad9,
+      #c084fc,
+      #7de7ff
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility section-padding {
+  padding-block: 140px;
+}
+
+@utility container-layout {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+@utility page-padding {
+  padding-inline: 24px;
+}
+
+@utility section-gap {
+  margin-bottom: 140px;
+}
+
+@utility content-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@utility project-card {
+  overflow: hidden;
+
+  border-radius: 32px;
+
+  background: rgba(255,255,255,.03);
+
+  border: 1px solid rgba(255,255,255,.06);
+
+  transition: .4s ease;
+}
+
+@utility project-card-hover {
+  transform: translateY(-4px);
+
+  border-color: rgba(255,255,255,.14);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 60s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee 60s linear infinite reverse;
+}
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.image-mask {
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.image-mask img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.project-image {
+  position: relative;
+}
+
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(16,19,26,.6),
+      transparent
+    );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding-block: 88px;
+  }
+
+  .heading-display {
+    line-height: 0.95;
+  }
+
+  .heading-hero {
+    line-height: 1;
+  }
+
+  .container-layout {
+    width: min(100%, calc(100% - 32px));
+  }
 }
