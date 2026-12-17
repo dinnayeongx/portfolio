@@ -1,4 +1,34 @@
-export const projects = [
+export type Project = {
+  slug: string;
+  title: string;
+  role: string;
+  year?: string | number;
+  type: string;
+  featured: boolean;
+  description: string;
+  tech: string[];
+  heroImage?: string;
+  links: {
+    live?: string;
+    github?: string;
+    figma?: string;
+  };
+  overview: string;
+  contributions: {
+    title: string;
+    description: string;
+  }[];
+  challenge?: string;
+  gallery: {
+    src: string;
+    orientation: "portrait" | "landscape" | "square";
+  }[];
+  awards?: string[];
+  note?: string;
+};
+
+
+export const projects: Project[] = [
   {
     slug: "eczea",
     title: "ECZEA",
@@ -267,7 +297,7 @@ export const projects = [
     featured: false,
     heroImage: "/projects/devskill/landing.jpg",
     description: "A collaborative development project involving BCC's event website, admin platform, and software house website.",
-    tech: [],
+    tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
     links: { live: "https://bccfilkom.ub.ac.id", github: "", figma: "" },
     overview: "DevSkill was a team development project with work divided across multiple digital products for BCC.",
     contributions: [{ title: "Team Development", description: "Collaborated with the team through sprint-based task division and development work." }],

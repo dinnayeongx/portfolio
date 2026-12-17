@@ -3,7 +3,9 @@ import Link from "next/link";
 import { projects } from "@/src/data/projects";
 
 export function Projects() {
-  const featuredProjects = projects.filter((project) => project.featured);
+  const featuredProjects = projects.filter(
+    (project) => project.featured
+  );
 
   return (
     <section id="projects" className="container-layout scroll-mt-28 py-16 sm:py-28">
