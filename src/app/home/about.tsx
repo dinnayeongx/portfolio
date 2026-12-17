@@ -22,11 +22,7 @@ export function About() {
                 </h2>
 
                 <p className="text-body-lg max-w-2xl text-text-muted">
-                My journey in front-end development is fueled
-                by a passion for creating interfaces that feel
-                intuitive and alive. I specialize in React
-                ecosystem, complex CSS architectures, and
-                performance-first development.
+                I’m an Informatics Engineering student at Universitas Brawijaya who enjoys turning ideas into functional digital experiences. I explore web and mobile development, creative problem-solving, and user-focused design, while continuously learning through projects and collaboration.
                 </p>
 
                 {/* EDUCATION CARD */}
@@ -69,7 +65,7 @@ export function About() {
                             </p>
 
                             <h4 className="mb-2 text-xl font-bold text-white">
-                                Informatic Engineering
+                                Informatics Engineering
                             </h4>
 
                             <p className="text-body text-text-muted">
@@ -112,23 +108,21 @@ export function About() {
                 <div className="space-y-6">
                     <div className="border-l border-primary/20 pl-5">
                     <h4 className="mb-2 font-semibold text-white">
-                        Frontend Engineering
+                        Web & Mobile Development
                     </h4>
 
                     <p className="text-body text-text-muted">
-                        Building responsive and scalable web applications
-                        using React, Next.js, TypeScript, and Tailwind CSS.
+                        Building responsive web interfaces and exploring mobile application development through hands-on projects.
                     </p>
                     </div>
 
                     <div className="border-l border-secondary/20 pl-5">
                     <h4 className="mb-2 font-semibold text-white">
-                        AI for Healthcare
+                        AI-Powered Applications
                     </h4>
 
                     <p className="text-body text-text-muted">
-                        Exploring autism screening solutions through
-                        AQ-10 assessments and eye-tracking research.
+                        Integrating AI capabilities into applications, including independent model development and API-based workflows.
                     </p>
                     </div>
 
@@ -138,8 +132,7 @@ export function About() {
                     </h4>
 
                     <p className="text-body text-text-muted">
-                        Designing intuitive interfaces that balance
-                        usability, accessibility, and visual aesthetics.
+                        Collaborating with teams to turn ideas into usable products through thoughtful interface implementation and iterative problem-solving.
                     </p>
                     </div>
                 </div>

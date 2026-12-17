@@ -1,275 +1,381 @@
-export const projects = [
+export type Project = {
+  slug: string;
+  title: string;
+  role: string;
+  year?: string | number;
+  type: string;
+  featured: boolean;
+  description: string;
+  tech: string[];
+  heroImage?: string;
+  links: {
+    live?: string;
+    github?: string;
+    figma?: string;
+  };
+  overview: string;
+  contributions: {
+    title: string;
+    description: string;
+  }[];
+  challenge?: string;
+  gallery: {
+    src: string;
+    orientation: "portrait" | "landscape" | "square";
+  }[];
+  awards?: string[];
+  note?: string;
+};
+
+
+export const projects: Project[] = [
+  {
+    slug: "eczea",
+    title: "ECZEA",
+    role: "Full-Stack & AI Developer",
+    year: "2026",
+    type: "Mobile Application",
+    featured: true,
+    description: "An eczema assessment application that combines AI-assisted skin analysis with a mobile experience designed to support users in understanding their skin condition.",
+    heroImage: "/projects/eczea/home.png",
+    tech: ["Flutter", "Python", "FastAPI", "TensorFlow Lite", "Google OCR"],
+    links: { live: "https://drive.google.com/file/d/19KakUXmM6WeA0ady9HFWtdbNdvUz6Gau/view", github: "https://github.com/dinnayeongx/eczema", figma: "https://www.figma.com/design/CAyShbLvfSH1p9kDmL27im/eczea--copy-?node-id=19-206&t=JXLJvbcxtSgSaGQv-1" },
+    overview: "ECZEA is a mobile application concept focused on eczema assessment. The project brings together a mobile interface, an AI model, OCR capabilities, and backend services in one integrated experience.",
+    contributions: [
+      { title: "AI Model Development", description: "Developed the AI model independently using Google Colab for the project's eczema assessment workflow." },
+      { title: "Backend Development", description: "Built backend services with FastAPI and connected application features through API integration." },
+      { title: "Mobile Development", description: "Contributed to the Flutter application interface and integrated the AI and backend components." },
+      { title: "OCR Integration", description: "Integrated Google OCR services to support text extraction in the application." },
+    ],
+    challenge: "Connecting AI inference, OCR, backend services, and the mobile interface into a coherent application workflow.",
+    gallery: [
+      { src: "/projects/eczea/home.png", orientation: "portrait" },
+      { src: "/projects/eczea/choose.png", orientation: "portrait" },
+      { src: "/projects/eczea/iga-analysis.png", orientation: "portrait" },
+      { src: "/projects/eczea/consult.png", orientation: "portrait" },
+      { src: "/projects/eczea/email.png", orientation: "portrait" },
+      { src: "/projects/eczea/poem.png", orientation: "portrait" },
+      { src: "/projects/eczea/history.png", orientation: "portrait" },
+      { src: "/projects/eczea/report.png", orientation: "portrait" },
+      { src: "/projects/eczea/profile.png", orientation: "portrait" },
+    ],
+    awards: ["1st Place — International Lean Canvas Competition, GAYATAMA5 (2026)", "3rd Place — International UI/UX Competition, GAYATAMA5 (2026)", "Finalist — Software Development Competition, HOLOGY 9.0 UB (2026)"],
+  },
   {
     slug: "emospace",
-
-    title: "emospace",
-    role: "Frontend Developer",
+    title: "EmoSpace",
+    role: "UI/UX Designer & Frontend Developer",
     year: "2025",
-
     type: "Web Application",
-
-    description:
-      "Mental health journaling platform with AI-assisted chatbot, mood tracking, daily reflections, and emotional analytics.",
-
+    featured: true,
+    description: "A mental wellness platform concept featuring mood tracking, journaling, and an AI-assisted chatbot experience.",
     heroImage: "/projects/emospace/dashboard.jpg",
-
-    tech: [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "React Query",
-      "Vite",
-    ],
-
-    links: {
-      live: "#",
-      github: "https://github.com/dinnayeongx/emospace",
-      figma: "https://www.figma.com/design/rN4Vg9JVPpELNd7HcncMXU/BCC-Little-Baby?node-id=0-1&t=h8K4TOUz38lpjBhb-1",
-    },
-
-    overview:
-      "emospace is a mental health platform designed to help users monitor emotions through mood tracking, journaling, and AI-assisted conversations. The platform focuses on creating a safe and intuitive digital space for self-reflection.",
-
+    tech: ["React", "TypeScript", "Tailwind CSS", "React Query", "Vite"],
+    links: { live: "", github: "https://github.com/dinnayeongx/emospace", figma: "" },
+    overview: "EmoSpace explores a digital space for emotional self-reflection through mood tracking, journaling, and chatbot interactions. Developed for the Software Development Competition at ItFest IPB 2025.",
     contributions: [
-      {
-        title: "Mood Tracking System",
-        description:
-          "Built an interactive calendar visualization that displays daily moods with color-coded indicators.",
-      },
-      {
-        title: "AI Chatbot Interface",
-        description:
-          "Developed a responsive chat experience with persistent history and contextual conversations.",
-      },
-      {
-        title: "Journal Management",
-        description:
-          "Implemented CRUD journal functionality with image uploads and cloud storage integration.",
-      },
+      { title: "UI/UX Design", description: "Contributed to the product interface and user experience design." },
+      { title: "Frontend Development", description: "Implemented frontend interfaces for the application experience." },
     ],
-
-    challenge:
-      "Maintaining consistent user data across mood tracking, journals, and chatbot interactions while ensuring a seamless user experience.",
-
+    challenge: "Translating a sensitive, personal use case into a clear and approachable digital experience.",
     gallery: [
-      "/projects/emospace/dashboard.jpg",
-      "/projects/emospace/chatbot.jpg",
-      "/projects/emospace/journal.jpg",
+      { src: "/projects/emospace/dashboard.jpg", orientation: "portrait" },
+      { src: "/projects/emospace/chatbot.jpg", orientation: "landscape" },
+      { src: "/projects/emospace/journal.jpg", orientation: "square" },
     ],
+    note: "Competition participant — ItFest, IPB (2025).",
   },
-
-  {
-    slug: "diabetes-app",
-
-    title: "Diabetes Risk Detection App",
-    role: "Mobile Developer",
-    year: "2026",
-
-    type: "Mobile Application",
-
-    description:
-        "Mobile application for diabetes risk detection using machine learning algorithms to analyze user health data and provide personalized insights.",
-
-    heroImage: "/projects/diabetes-app/result.jpeg",
-
-    tech: [
-        "Flutter",
-        "Dart",
-        "Python",
-    ],
-
-    links: {
-        live: "#",
-        github: "https://github.com/dinnayeongx/diabetes-app",
-        figma: "#",
-    },
-
-    overview:
-        "A cross-platform mobile application designed to help users assess their diabetes risk, monitor health metrics, and access personalized prevention strategies through an intuitive mobile interface.",
-
-    contributions: [
-        {
-        title: "Mobile User Interface",
-        description:
-            "Developed responsive Flutter screens with a focus on usability and accessibility.",
-        },
-        {
-        title: "AI Model Integration",
-        description:
-            "Integrated AI model for diabetes risk analysis and implemented secure data handling practices.",
-        },
-    ],
-
-    challenge:
-        "Managing asynchronous API requests and maintaining a smooth user experience while handling large amounts of health-related data.",
-
-    gallery: [
-        "/projects/diabetes-app/information.jpeg",
-        "/projects/diabetes-app/result.jpeg",
-    ],
-    },
-
-  {
-    slug: "devskill-event",
-
-    title: "Devskill BCC Event Website",
-    role: "Frontend Developer",
-    year: "2025",
-
-    type: "Web Application",
-
-    description:
-      "Event management website for Devskill BCC, providing event information, registration flows, and participant engagement.",
-
-    heroImage: "/projects/devskill/events.jpg",
-
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "React Query",
-    ],
-
-    links: {
-      live: "https://bccfilkom.ub.ac.id/event",
-      github: "#",
-      figma: "#",
-    },
-
-    overview:
-      "Developed and maintained the Devskill BCC event website to deliver event information and create a seamless registration experience for participants.",
-
-    contributions: [
-      {
-        title: "Responsive User Interface",
-        description:
-          "Built responsive layouts optimized for desktop and mobile devices.",
-      },
-      {
-        title: "Event Information Pages",
-        description:
-          "Implemented dynamic event content and structured information sections.",
-      },
-      {
-        title: "Performance Optimization",
-        description:
-          "Improved loading performance and ensured smooth user interactions.",
-      },
-    ],
-
-    challenge:
-      "Maintaining a consistent user experience across multiple event pages while ensuring responsiveness and performance.",
-
-    gallery: [
-      "/projects/devskill/landing.jpg",
-      "/projects/devskill/events.jpg",
-      "/projects/devskill/detail.jpg",
-    ],
-  },
-
   {
     slug: "dsmbc",
-
-    title: "Data Science Mini Bootcamp (DSMBC) 2025",
+    title: "Landing Page DSMBC",
     role: "Frontend Developer",
     year: "2025",
-
-    type: "Web Application",
-
-    description:
-      "A web platform for managing recruitment, challenges, workshops, and event registrations.",
-
+    type: "Website",
+    featured: true,
+    description: "An event landing page for the Data Science Mini Bootcamp, presenting program information and guiding visitors through key event details.",
     heroImage: "/projects/dsmbc/hero.jpg",
-
-    tech: [
-        "Next.js",
-        "TypeScript",
-        "Tailwind CSS",
-    ],
-
-    links: {
-      live: "https://bccfilkom.ub.ac.id/dsmbc/",
-      github: "https://github.com/dinnayeongx/landing-page-dsmbc",
-      figma: "#",
-    },
-
-    overview:
-      "A web platform for managing recruitment, challenges, workshops, and event registrations.",
-
+    tech: ["Next.js"],
+    links: { live: "https://bccfilkom.ub.ac.id/dsmbc/", github: "https://github.com/dinnayeongx/landing-page-dsmbc", figma: "" },
+    overview: "An individual website project for Data Science Mini Bootcamp 2025. The page organizes program information into a clear landing-page experience.",
     contributions: [
-      {
-        title: "Landing Page Development",
-        description:
-          "Designed and implemented the main hero section with dynamic content and call-to-action elements.",
-      },
+      { title: "Frontend Development", description: "Built the landing page using Next.js and implemented the page structure and responsive interface." },
     ],
-
-    challenge:
-      "Ensuring a responsive design that adapts seamlessly across various devices and screen sizes.",
-
+    challenge: "Presenting event information in a clear hierarchy while keeping the landing page usable across screen sizes.",
     gallery: [
-      "/projects/dsmbc/hero.jpg",
-      "/projects/dsmbc/timeline.jpg",
-      "/projects/dsmbc/register.jpg",
+      { src: "/projects/dsmbc/hero.jpg", orientation: "landscape" },
+      { src: "/projects/dsmbc/timeline.jpg", orientation: "landscape" },
+      { src: "/projects/dsmbc/register.jpg", orientation: "landscape" },
     ],
   },
-
+  {
+    slug: "nusalingo",
+    title: "Nusalingo",
+    role: "Android Developer",
+    year: "2026",
+    type: "Mobile Application",
+    featured: true,
+    description: "An Android learning application that introduces users to Indonesian traditional scripts through structured lessons and quizzes.",
+    heroImage: "/projects/nusalingo/home.png",
+    tech: ["Kotlin", "Jetpack Compose", "Firebase", "Room", "DataStore"],
+    links: { live: "https://drive.google.com/file/d/1Hy9A4UzZm1c__r4LZUIzW1B3RpbCv9WD/view", github: "https://github.com/dinnayeongx/nusalingo", figma: "" },
+    overview: "Nusalingo is an Android learning application focused on introducing Indonesian traditional scripts. It combines onboarding, learning progress, and quiz-based checkpoints.",
+    contributions: [
+      { title: "Android Application", description: "Contributed to the implementation of the Android application and its core learning experience." },
+      { title: "Learning Progress", description: "The application includes learning checkpoints and quiz-based progression between levels." },
+      { title: "Data Management", description: "The project uses Firebase services and local storage technologies for user and application data." },
+    ],
+    challenge: "Creating a structured learning flow that connects user onboarding, learning content, quiz checkpoints, and progress persistence.",
+    gallery: [
+      { src: "/projects/nusalingo/home.png", orientation: "portrait" },
+      { src: "/projects/nusalingo/practice.png", orientation: "portrait" },
+      { src: "/projects/nusalingo/gores.png", orientation: "portrait" },
+      { src: "/projects/nusalingo/result.png", orientation: "portrait" },
+      { src: "/projects/nusalingo/lesson.png", orientation: "portrait" },
+      { src: "/projects/nusalingo/lesson-2.png", orientation: "portrait" },
+    ],
+    note: "Academic project. Core application features are running; received positive feedback from the lecturer and teaching assistant.",
+  },
+  {
+    slug: "mbgflow",
+    title: "MBGFlow",
+    role: "Project Manager & Frontend Bug Fixer",
+    year: "2026",
+    type: "Web Application",
+    featured: false,
+    description: "A digital workflow solution for kitchen operations and transparency in the MBG distribution process.",
+    heroImage: "/projects/mbgflow/qr.png",
+    tech: ["Next.js", "TypeScript"],
+    links: { live: "https://mbg-flow.vercel.app/", github: "https://github.com/ZanAJA/mbg-flow", figma: "" },
+    overview: "MBGFlow focuses on supporting kitchen workflows and improving transparency in food distribution operations.",
+    contributions: [
+      { title: "Project Coordination", description: "Coordinated the project as Project Manager." },
+      { title: "Frontend Maintenance", description: "Helped identify and fix frontend issues." },
+    ],
+    challenge: "Keeping the team aligned while improving the reliability of the user-facing workflow.",
+    gallery: [
+      { src: "/projects/mbgflow/batch.png", orientation: "landscape" },
+      { src: "/projects/mbgflow/menu.png", orientation: "landscape" },
+      { src: "/projects/mbgflow/qr.png", orientation: "landscape" },
+    ],
+    awards: ["3rd Honorable Mention — Vibe Coding Competition, TCC UTM (2026)"],
+  },
+  {
+    slug: "clearstock",
+    title: "ClearStock",
+    role: "Backend Developer",
+    year: "2026",
+    type: "Backend / API",
+    featured: false,
+    description: "A Spring Boot microservices API assignment focused on inventory-related services and API versioning.",
+    heroImage: "/projects/clearstock/apidocs.png",
+    tech: ["Java 21", "Spring Boot", "REST API", "OpenAPI", "JUnit"],
+    links: { live: "", github: "", figma: "" },
+    overview: "ClearStock is a backend API assignment built with a microservices approach. The project includes separate services and API documentation/testing work.",
+    contributions: [
+      { title: "API Development", description: "Worked on backend REST API services using Spring Boot." },
+      { title: "API Documentation & Testing", description: "Worked with OpenAPI documentation and JUnit tests." },
+    ],
+    challenge: "Maintaining clear service boundaries and consistent API behavior across versioned endpoints.",
+    gallery: [
+      { src: "/projects/clearstock/apidocs.png", orientation: "landscape" },
+    ],
+    note: "Backend/API assignment; not deployed as a public application. Academic project with a focus on backend development and API design.",
+  },
+  {
+    slug: "diabetes-app",
+    title: "Diabetes App",
+    role: "Mobile Developer",
+    year: "2025",
+    type: "Mobile Application",
+    featured: false,
+    description: "A cross-platform application for diabetes risk assessment, health metric monitoring, and personalized prevention information.",
+    heroImage: "/projects/diabetes-app/result.jpeg",
+    tech: ["Flutter", "Dart", "Python"],
+    links: { live: "", github: "https://github.com/dinnayeongx/diabetes-app", figma: "" },
+    overview: "A cross-platform mobile application designed to help users assess diabetes risk, monitor health metrics, and access prevention strategies.",
+    contributions: [
+      { title: "Mobile User Interface", description: "Developed responsive Flutter screens with a focus on usability and accessibility." },
+      { title: "AI Model Integration", description: "Integrated an AI model for diabetes risk analysis and implemented secure data handling practices." },
+    ],
+    challenge: "Presenting health-related information and model results in a clear, usable mobile experience.",
+    gallery: [
+      { src: "/projects/diabetes-app/information.jpeg", orientation: "portrait" },
+      { src: "/projects/diabetes-app/result.jpeg", orientation: "portrait" },
+    ],
+    note: "Project is not currently deployed as a public application. Academic project with a focus on AI integration.",
+  },
+  {
+    slug: "filkomnext",
+    title: "FilkomNext",
+    role: "Frontend Developer",
+    year: "2025",
+    type: "Website",
+    featured: false,
+    description: "A career exploration website for FILKOM students, complemented by articles about career paths.",
+    heroImage: "/projects/filkomnext/hero.png",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    links: { live: "", github: "https://github.com/dinnayeongx/filkomnext", figma: "" },
+    overview: "FilkomNext is a career information website intended to help FILKOM students explore career directions and read related articles.",
+    contributions: [{ title: "Frontend Development", description: "Contributed to the frontend implementation of the website." }],
+    challenge: "Organizing career exploration content and articles into an accessible website experience.",
+    gallery: [
+      { src: "/projects/filkomnext/hero.png", orientation: "landscape" },
+      { src: "/projects/filkomnext/path.png", orientation: "landscape" },
+      { src: "/projects/filkomnext/quiz.png", orientation: "landscape" },
+    ],
+    note: "Academic project. Project is not currently deployed as a public application.",
+  },
+  {
+    slug: "compedia",
+    title: "Compedia",
+    role: "Web Developer",
+    year: "2025",
+    type: "Website",
+    featured: false,
+    description: "A Laravel-based website for discovering and searching information about IT competitions.",
+    heroImage: "/projects/compedia/admin.png",
+    tech: ["Laravel"],
+    links: { live: "", github: "", figma: "" },
+    overview: "Compedia provides a searchable information experience for users looking for IT competitions.",
+    contributions: [{ title: "Web Development", description: "Contributed to the development of the Laravel website." }],
+    challenge: "Structuring competition information so it can be browsed and discovered more easily.",
+    gallery: [
+      { src: "/projects/compedia/admin.png", orientation: "landscape" },
+      { src: "/projects/compedia/admin-2.png", orientation: "landscape" },
+      { src: "/projects/compedia/admin-3.png", orientation: "landscape" },
+      { src: "/projects/compedia/dashboard.png", orientation: "landscape" },
+      { src: "/projects/compedia/competitions.png", orientation: "landscape" },
+      { src: "/projects/compedia/detail.png", orientation: "landscape" },
+    ],
+    note: "Academic project. Project is not currently deployed as a public application.",
+  },
   {
     slug: "ignit",
-
     title: "IGNIT",
     role: "Frontend Developer",
     year: "2025",
-
     type: "Web Application",
-
-    description:
-      "Career and recruitment platform developed during BCC Internship Program. My First Internship as a Frontend Developer.",
-
+    featured: false,
+    description: "A career-interest exploration website developed with React and TypeScript.",
     heroImage: "/projects/ignit/dahsboard.jpg",
-
-    tech: [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "React Query",
-      "REST API",
-    ],
-
-    links: {
-      live: "https://ignit-intern-bcc.vercel.app/home",
-      github: "https://github.com/dinnayeongx/ignit-intern-bcc",
-      figma: "#",
-    },
-
-    overview:
-      "IGNIT is a recruitment and career platform that helps users explore opportunities and participate in hiring processes through an integrated digital experience.",
-
-    contributions: [
-      {
-        title: "Frontend Development",
-        description:
-          "Implemented user-facing interfaces and recruitment workflows.",
-      },
-      {
-        title: "API Integration",
-        description:
-          "Integrated frontend features with backend services and data endpoints.",
-      },
-      {
-        title: "Responsive Experience",
-        description:
-          "Optimized layouts and interactions for multiple screen sizes.",
-      },
-    ],
-
-    challenge:
-      "Maintaining functionality despite backend service limitations while preserving a usable frontend experience.",
-
+    tech: ["React", "TypeScript"],
+    links: { live: "https://ignit-intern-bcc.vercel.app/home", github: "https://github.com/dinnayeongx/ignit-intern-bcc", figma: "" },
+    overview: "IGNIT is a career-interest exploration platform that helps users explore career-related information.",
+    contributions: [{ title: "Frontend Development", description: "Contributed to the frontend implementation using React and TypeScript." }],
+    challenge: "Building a clear interface for users to navigate career exploration information.",
     gallery: [
-      "/projects/ignit/dahsboard.jpg",
-      "/projects/ignit/cakrawalait.jpg",
-      "/projects/ignit/temukarier.jpg",
+      { src: "/projects/ignit/dahsboard.jpg", orientation: "landscape" },
+      { src: "/projects/ignit/cakrawalait.jpg", orientation: "landscape" },
+      { src: "/projects/ignit/temukarier.jpg", orientation: "landscape" },
     ],
   },
-];
+  {
+    slug: "web-dpm",
+    title: "DPM Official Website",
+    role: "Frontend Developer",
+    year: "2025",
+    type: "Website",
+    featured: false,
+    heroImage: "/projects/dpm/about.png",
+    description: "The 2025 official company-profile website for the Student Representative Council (DPM) of FILKOM UB.",
+    tech: ["Laravel", "Vue.js", "Blade"],
+    links: { live: "", github: "", figma: "" },
+    overview: "A 2025 website project for DPM FILKOM UB, supporting the organization's official digital presence.",
+    contributions: [{ title: "Frontend Development", description: "Joined the development team for the official DPM website." }],
+    challenge: "Supporting the organization's information needs through a maintainable web interface.",
+    gallery: [
+      { src: "/projects/dpm/hero.png", orientation: "landscape" },
+      { src: "/projects/dpm/about.png", orientation: "landscape" },
+    ],
+  },
+  {
+    slug: "devskill",
+    title: "DevSkill",
+    role: "Team Developer",
+    year: "2025",
+    type: "Web Projects",
+    featured: false,
+    heroImage: "/projects/devskill/landing.jpg",
+    description: "A collaborative development project involving BCC's event website, admin platform, and software house website.",
+    tech: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    links: { live: "https://bccfilkom.ub.ac.id", github: "", figma: "" },
+    overview: "DevSkill was a team development project with work divided across multiple digital products for BCC.",
+    contributions: [{ title: "Team Development", description: "Collaborated with the team through sprint-based task division and development work." }],
+    challenge: "Coordinating development tasks across multiple products within a team workflow.",
+    gallery: [
+      { src: "/projects/devskill/landing.jpg", orientation: "landscape" },
+      { src: "/projects/devskill/events.jpg", orientation: "landscape" },
+      { src: "/projects/devskill/detail.jpg", orientation: "landscape" },
+    ],
+    note: "Project content and event details may change each year.",
+  },
+  {
+    slug: "synora",
+    title: "Synora",
+    role: "Frontend Developer",
+    year: "2026",
+    type: "Mobile Application",
+    featured: false,
+    heroImage: "/projects/synora/lesson.png",
+    description: "A Flutter-based adaptive learning system concept for children with Down syndrome, supported by supervised machine learning and digital assessment.",
+    tech: ["Flutter"],
+    links: { live: "https://drive.google.com/file/d/17DqBKRA3Qb0iJxwCF_ml8LK9xEjB4PWc/view?usp=drive_link", github: "https://github.com/dinnayeongx/synora", figma: "" },
+    overview: "Synora is an adaptive learning system concept. My contribution was focused on the frontend application using Flutter.",
+    contributions: [{ title: "Frontend Development", description: "Worked on the Flutter frontend interface for the learning experience." }],
+    challenge: "Presenting learning and assessment flows in a simple and approachable mobile interface.",
+    gallery: [
+      { src: "/projects/synora/home.png", orientation: "portrait" },
+      { src: "/projects/synora/home-2.png", orientation: "portrait" },
+      { src: "/projects/synora/lesson.png", orientation: "portrait" },
+    ],
+    note: "Machine learning components were part of the project; my role was frontend development.",
+  },
+  {
+    slug: "flepi-bird",
+    title: "FlepiBird",
+    role: "Game Developer",
+    year: "2025",
+    type: "Game",
+    featured: false,
+    heroImage: "/projects/flepi/character.png",
+    description: "A Java game project where I contributed to gameplay logic, interface improvements, and bug fixing.",
+    tech: ["Java"],
+    links: { live: "", github: "https://github.com/dinnayeongx/game-flepibird", figma: "" },
+    overview: "FlepiBird is a Java game project developed collaboratively.",
+    contributions: [
+      { title: "Game Logic", description: "Helped implement and refine game logic." },
+      { title: "UI & Bug Fixes", description: "Contributed interface improvements and bug fixes." },
+    ],
+    challenge: "Improving gameplay behavior while maintaining a consistent and usable interface.",
+    gallery: [
+      { src: "/projects/flepi/menu.png", orientation: "landscape" },
+      { src: "/projects/flepi/character.png", orientation: "landscape" },
+      { src: "/projects/flepi/gameplay.png", orientation: "landscape" },
+    ],
+    note: "Academic project. Project is not currently deployed as a public application.",
+  },
+  {
+    slug: "build-a-body",
+    title: "Build a Body",
+    role: "Game Developer",
+    year: "2026",
+    type: "Educational Game",
+    featured: false,
+    heroImage: "/projects/build-a-body/menu.png",
+    description: "A Godot educational game that introduces body organs through interactive drag-and-drop gameplay.",
+    tech: ["Godot", "GDScript"],
+    links: { live: "", github: "", figma: "" },
+    overview: "Build a Body is an educational game concept where players learn about body organs through interactive gameplay.",
+    contributions: [
+      { title: "Interaction Design", description: "Implemented organ click-and-drag interactions." },
+      { title: "Game UI", description: "Worked on the organ popup interface and interaction feedback." },
+    ],
+    challenge: "Making drag-and-drop interactions intuitive while keeping the learning experience playful.",
+    gallery: [
+      { src: "/projects/build-a-body/menu.png", orientation: "landscape" },
+      { src: "/projects/build-a-body/tutor.png", orientation: "landscape" },
+      { src: "/projects/build-a-body/gameplay.png", orientation: "landscape" },
+    ],
+    note: "Academic project. Project is not currently deployed as a public application.",
+  },
+] as const;

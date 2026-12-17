@@ -1,86 +1,32 @@
-export  const SkillData = [
-    {
-        title: "React",
-        desc: "Core Framework",
-        icon: "</>",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "TypeScript",
-        desc: "Type Safety",
-        icon: "TS",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "Tailwind",
-        desc: "Styling Engine",
-        icon: "{}",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "Next.js",
-        desc: "React Framework",
-        icon: "NEXT",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "Figma",
-        desc: "Design Tool",
-        icon: "F",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "Flutter",
-        desc: "Mobile Framework",
-        icon: "Dart",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "Git",
-        desc: "Version Control",
-        icon: "GIT",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "Python",
-        desc: "Programming Language",
-        icon: "py",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "Java",
-        desc: "Programming Language",
-        icon: "java",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "C++",
-        desc: "Programming Language",
-        icon: "CPP",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "HTML",
-        desc: "Markup Language",
-        icon: "HTML",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "CSS",
-        desc: "Styling Language",
-        icon: "CSS",
-        glow: "hover:border-primary/40",
-    },
-    {
-        title: "SQL",
-        desc: "Database",
-        icon: "SQL",
-        glow: "hover:border-secondary/40",
-    },
-    {
-        title: "JavaScript",
-        desc: "Programming Language",
-        icon: "JS",
-        glow: "hover:border-primary/40",
-    }
-]
+export type SkillItem = {
+  title: string;
+  logoPath: string;
+};
+
+export const SkillData: SkillItem[] = [
+  { title: "HTML5", logoPath: "/tech-logos/html5.webp" },
+  { title: "CSS3", logoPath: "/tech-logos/css3.png" },
+  { title: "JavaScript", logoPath: "/tech-logos/javascript.png" },
+  { title: "TypeScript", logoPath: "/tech-logos/typescript.png" },
+  { title: "React", logoPath: "/tech-logos/react.webp" },
+  { title: "Next.js", logoPath: "/tech-logos/nextjs.png" },
+  { title: "Tailwind CSS", logoPath: "/tech-logos/tailwindcss.webp" },
+  { title: "Vue.js", logoPath: "/tech-logos/vuejs.png" },
+  { title: "Flutter", logoPath: "/tech-logos/flutter.png" },
+  { title: "Dart", logoPath: "/tech-logos/dart.png" },
+  { title: "Kotlin", logoPath: "/tech-logos/kotlin.png" },
+  { title: "Jetpack Compose", logoPath: "/tech-logos/jetpack.png" },
+  { title: "Python", logoPath: "/tech-logos/python.webp" },
+  { title: "Java", logoPath: "/tech-logos/java.webp" },
+  { title: "PHP", logoPath: "/tech-logos/php.webp" },
+  { title: "C++", logoPath: "/tech-logos/cpp.webp" },
+  { title: "FastAPI", logoPath: "/tech-logos/fastapi.webp" },
+  { title: "Spring Boot", logoPath: "/tech-logos/springboot.webp" },
+  { title: "Laravel", logoPath: "/tech-logos/laravel.webp" },
+  { title: "Firebase", logoPath: "/tech-logos/firebase.png" },
+  { title: "MySQL", logoPath: "/tech-logos/mysql.png" },
+  { title: "PostgreSQL", logoPath: "/tech-logos/postgre.webp" },
+  { title: "Git", logoPath: "/tech-logos/git.webp" },
+  { title: "GitHub", logoPath: "/tech-logos/github.webp" },
+  { title: "Figma", logoPath: "/tech-logos/figma.webp" },
+];

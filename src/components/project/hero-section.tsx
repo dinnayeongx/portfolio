@@ -1,13 +1,13 @@
 export function ProjectsHero() {
   return (
     <section className="relative overflow-hidden pt-40 pb-24">
-      <div className="absolute right-0 top-0 h-[500px] w-[500px] rounded-full bg-primary/10 blur-[120px]" />
+      <div className="absolute right-0 top-0 h-125 w-125 rounded-full bg-primary/10 blur-[120px]" />
 
-      <div className="absolute bottom-0 left-0 h-[500px] w-[500px] rounded-full bg-secondary/10 blur-[120px]" />
+      <div className="absolute bottom-0 left-0 h-125 w-125 rounded-full bg-secondary/10 blur-[120px]" />
 
       <div className="container-layout">
         <p className="text-caption mb-6 text-primary">
-          SELECTED WORKS
+          SELECTED PROJECTS
         </p>
 
         <h1 className="heading-display max-w-4xl">
