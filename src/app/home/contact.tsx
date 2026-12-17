@@ -4,7 +4,7 @@ export function Contact() {
   return (
     <section
         id="contact"
-        className="mx-auto max-w-7xl px-6 pb-32"
+        className="mx-auto max-w-7xl px-6 pb-20"
       >
         <div className="glass-card relative overflow-hidden rounded-[40px] p-10 md:p-20">
           <div className="absolute right-[-10%] top-[-20%] h-96 w-96 rounded-full bg-primary/20 blur-[140px]" />

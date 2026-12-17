@@ -29,30 +29,30 @@ export default async function ProjectDetailPage({
         <Navbar />
       {/* Hero */}
       <section className="container-layout pt-32">
-        <div className="glass overflow-hidden rounded-[32px] border border-white/10">
-          <div className="relative h-[550px]">
-            <Image
-              src={project.heroImage}
-              alt={project.title}
-              fill
-              className="object-cover opacity-60"
-            />
+        <div className="glass overflow-hidden rounded-4xl border border-white/10">
+          <div className="relative flex min-h-90 items-end sm:min-h-120 lg:min-h-137.5">
+            {project.heroImage ? (
+              <Image
+                src={project.heroImage}
+                alt={`${project.title} preview`}
+                fill
+                sizes="100vw"
+                className="object-cover opacity-60"
+              />
+            ) : (
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,122,217,.22),transparent_45%),radial-gradient(circle_at_80%_80%,rgba(125,231,255,.2),transparent_45%),#101827]" />
+            )}
 
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 to-transparent" />
 
-            <div className="absolute bottom-12 left-12">
-              <h1 className="heading-display neon-text uppercase">
+            <div className="relative z-10 w-full p-6 sm:p-10 lg:p-12">
+              <h1 className="heading-display neon-text wrap-break-word uppercase">
                 {project.title}
               </h1>
 
-              <div className="mt-4 flex flex-wrap gap-3 text-caption">
-                <span className="text-secondary">
-                  {project.role} • {project.year}
-                </span>
-
-                <span className="text-text-muted">
-                  {project.tech.join(" • ")}
-                </span>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs sm:gap-3 sm:text-sm">
+                <span className="text-secondary">{project.role}{project.year ? ` • ${project.year}` : ""}</span>
+                {project.tech.length > 0 && <span className="text-text-muted">{project.tech.join(" • ")}</span>}
               </div>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default async function ProjectDetailPage({
       </section>
 
       {/* Overview */}
-      <section className="container-layout pt-24">
+      <section className="container-layout pt-14 sm:pt-24">
         <div className="grid gap-16 lg:grid-cols-2">
           <div>
             <h2 className="heading-section mb-6 text-primary">
@@ -73,35 +73,21 @@ export default async function ProjectDetailPage({
 
             <div className="mt-10 flex flex-wrap gap-4">
               {project.links.live && (
-                <Link
-                  href={project.links.live}
-                  className="btn-primary"
-                >
-                  Live Preview
-                </Link>
+                <Link href={project.links.live} target="_blank" rel="noreferrer" className="btn-primary">Live Preview</Link>
               )}
-
               {project.links.github && (
-                <Link
-                  href={project.links.github}
-                  className="btn-secondary"
-                >
-                  GitHub
-                </Link>
+                <Link href={project.links.github} target="_blank" rel="noreferrer" className="btn-secondary">GitHub</Link>
               )}
-
               {project.links.figma && (
-                <Link
-                  href={project.links.figma}
-                  className="btn-secondary"
-                >
-                  Figma
-                </Link>
+                <Link href={project.links.figma} target="_blank" rel="noreferrer" className="btn-secondary">Figma</Link>
+              )}
+              {!project.links.live && !project.links.github && !project.links.figma && (
+                <p className="text-sm text-text-muted">Public demo or repository link is not available yet.</p>
               )}
             </div>
           </div>
 
-          <div className="glass rounded-[32px] p-10">
+          <div className="glass rounded-3xl p-6 sm:rounded-4xl sm:p-10">
             <h2 className="heading-section mb-8 text-secondary">
               My Contributions
             </h2>
@@ -124,14 +110,14 @@ export default async function ProjectDetailPage({
       </section>
 
       {/* Challenge */}
-      <section className="container-layout pt-24">
+      <section className="container-layout pt-14 sm:pt-24">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="heading-section mb-6 text-primary">
               Technical Challenges
             </h2>
 
-            <div className="rounded-[32px] border-l-2 border-primary/30 bg-primary/5 p-8">
+            <div className="rounded-4xl border-l-2 border-primary/30 bg-primary/5 p-8">
               <p className="text-text-muted">
                 {project.challenge}
               </p>
@@ -157,50 +143,51 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
-      {/* Interface */}
-      <section className="container-layout py-32">
-        <h2 className="heading-section mb-16 text-center">
-          The Interface
-        </h2>
-
-        <div className="grid gap-6 lg:grid-cols-3">
-          <div className="glass overflow-hidden rounded-[32px] lg:col-span-2">
-            <Image
-              src={project.gallery[0]}
-              alt={project.title}
-              width={1200}
-              height={800}
-              className="w-full object-cover"
-            />
+      {project.gallery.length > 0 && (
+        <section className="container-layout py-14 sm:py-20 lg:py-24">
+          <div className="mb-8 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-caption mb-3 text-secondary">INSIDE THE PROJECT</p>
+              <h2 className="heading-section text-primary">The Interface</h2>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-6">
-            {project.gallery[1] && (
-              <div className="glass overflow-hidden rounded-[32px]">
-                <Image
-                  src={project.gallery[1]}
-                  alt={project.title}
-                  width={500}
-                  height={500}
-                  className="w-full object-cover"
-                />
-              </div>
-            )}
+          <div className="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
+            {project.gallery.map((image, index) => {
+              const isPortrait = image.orientation === "portrait";
+              const isSquare = image.orientation === "square";
 
-            {project.gallery[2] && (
-              <div className="glass overflow-hidden rounded-[32px]">
-                <Image
-                  src={project.gallery[2]}
-                  alt={project.title}
-                  width={500}
-                  height={500}
-                  className="w-full object-cover"
-                />
-              </div>
-            )}
+              return (
+                <figure
+                  key={image.src}
+                  className={`glass mx-auto w-full overflow-hidden rounded-2xl p-2 sm:rounded-3xl sm:p-3 ${
+                    isPortrait ? "max-w-[320px]" : isSquare ? "max-w-120" : "max-w-none"
+                  }`}
+                >
+                  <div
+                    className={`relative w-full overflow-hidden rounded-xl bg-black/20 sm:rounded-2xl ${
+                      isPortrait ? "aspect-9/16" : isSquare ? "aspect-square" : "aspect-video"
+                    }`}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={`${project.title} interface view ${index + 1}`}
+                      fill
+                      sizes={isPortrait
+                        ? "(max-width: 640px) 90vw, 320px"
+                        : "(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"}
+                      className={isPortrait ? "object-contain" : "object-cover transition duration-500 hover:scale-[1.02]"}
+                    />
+                  </div>
+                  <figcaption className="px-2 pb-1 pt-3 text-[10px] font-medium uppercase tracking-[0.16em] text-white/40 sm:text-xs">
+                    {String(index + 1).padStart(2, "0")} / {String(project.gallery.length).padStart(2, "0")}
+                  </figcaption>
+                </figure>
+              );
+            })}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
       
         <Footer />
     </main>
