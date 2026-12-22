@@ -1,6 +1,13 @@
 export const ExperienceData = [
   {
-    period: "Jan 2026 — Present",
+    period: "Feb 2025 — Present",
+    title: "Front-End Department Member",
+    organization: "Basic Computing Community (BCC) FILKOM UB",
+    category: "Frontend Development",
+    description: "Passed a one-month technical assessment, joined the DevSkill team project, and developed the Data Science Mini Bootcamp 2025 website as a frontend developer.",
+  },
+  {
+    period: "Jan 2026 — Des 2026",
     title: "Head of Talent Development Division",
     organization: "Basic Computing Community (BCC) FILKOM UB",
     category: "Leadership",
@@ -9,7 +16,7 @@ export const ExperienceData = [
   {
     period: "Oct 2025 — Jun 2026",
     title: "Secretary",
-    organization: "Google Developer Groups on Campus (GDGOC) UB",
+    organization: "Google Developer Groups on Campus (GDGoC) UB",
     category: "Technology Community",
     description: "Managed meeting minutes, correspondence, and organizational reports.",
   },
@@ -35,13 +42,6 @@ export const ExperienceData = [
     description: "Supported member upskilling through internal projects, helped manage the BCC website development project, and facilitated bonding activities.",
   },
   {
-    period: "Feb 2025 — Present",
-    title: "Front-End Department Member",
-    organization: "Basic Computing Community (BCC) FILKOM UB",
-    category: "Frontend Development",
-    description: "Passed a one-month technical assessment, joined the DevSkill team project, and developed the Data Science Mini Bootcamp 2025 website as a frontend developer.",
-  },
-  {
     period: "Jul 2025 — Nov 2025",
     title: "Secretary Division Staff",
     organization: "PKKMB & SA FILKOM 2025",
@@ -65,7 +65,7 @@ export const ExperienceData = [
   {
     period: "Jul 2025",
     title: "Volunteer",
-    organization: "FILKOM Goes To School",
+    organization: "FILKOM Goes To School 2025",
     category: "Volunteer",
     description: "Introduced and presented FILKOM UB to grade 12 students.",
   },
@@ -86,7 +86,7 @@ export const ExperienceData = [
   {
     period: "Sep 2023",
     title: "Team Leader",
-    organization: "National Logic Competition (NLC) by ITS",
+    organization: "National Logic Competition (NLC) by Institut Teknologi Sepuluh Nopember",
     category: "Competition",
     description: "Led a three-member team that advanced to the quarter-finals through collaborative problem-solving and competition strategy.",
   },
